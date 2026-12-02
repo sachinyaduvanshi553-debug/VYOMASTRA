@@ -1,0 +1,67 @@
+{
+  "registry_version": "1.0.0",
+  "policy": "No bulk downloads during initialization. All datasets track provenance, category, license, and local availability.",
+  "datasets": [
+    {
+      "id": "era5-reanalysis",
+      "name": "Copernicus ERA5 Atmospheric Reanalysis",
+      "category": "HISTORICAL_SCIENTIFIC_DATASET",
+      "source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-complete",
+      "license": "Copernicus License (free with registration & attribution)",
+      "status": "NOT_DOWNLOADED",
+      "requires_credentials": true,
+      "env_var": "COPERNICUS_CDS_API_KEY",
+      "target_phase": "Phase 4"
+    },
+    {
+      "id": "noaa-gfs",
+      "name": "NOAA Global Forecast System (GFS)",
+      "category": "REAL_EXTERNAL_FORECAST",
+      "source_url": "https://nomads.ncep.noaa.gov/",
+      "license": "Public Domain (U.S. Government / NOAA)",
+      "status": "NOT_CONNECTED",
+      "requires_credentials": false,
+      "target_phase": "Phase 4"
+    },
+    {
+      "id": "noaa-igra",
+      "name": "NOAA Integrated Global Radiosonde Archive (IGRA)",
+      "category": "REAL_EXTERNAL_OBSERVATION",
+      "source_url": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive",
+      "license": "Public Domain (U.S. Government / NCEI)",
+      "status": "NOT_DOWNLOADED",
+      "requires_credentials": false,
+      "target_phase": "Phase 4"
+    },
+    {
+      "id": "ops-sat-anomaly",
+      "name": "OPS-SAT Satellite Telemetry Anomaly Benchmark",
+      "category": "HISTORICAL_SCIENTIFIC_DATASET",
+      "source_url": "https://www.nature.com/articles/s41597-025-05035-3",
+      "license": "CC BY 4.0 (verify dataset repository terms)",
+      "status": "NOT_DOWNLOADED",
+      "requires_credentials": false,
+      "target_phase": "Phase 8"
+    },
+    {
+      "id": "weatherbench-2",
+      "name": "WeatherBench 2 Benchmark",
+      "category": "HISTORICAL_SCIENTIFIC_DATASET",
+      "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023MS004019",
+      "license": "Apache 2.0 / CC BY 4.0 (code/data respectively)",
+      "status": "NOT_DOWNLOADED",
+      "requires_credentials": false,
+      "target_phase": "Phase 10"
+    },
+    {
+      "id": "cloudsen12",
+      "name": "CloudSEN12 Cloud Segmentation Dataset",
+      "category": "HISTORICAL_SCIENTIFIC_DATASET",
+      "source_url": "https://www.nature.com/articles/s41597-022-01878-2",
+      "license": "CC0 / CC BY 4.0 (verify Zenodo/GEE release)",
+      "status": "NOT_DOWNLOADED",
+      "requires_credentials": false,
+      "target_phase": "Phase 10"
+    }
+  ]
+}

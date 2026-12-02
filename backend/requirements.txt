@@ -1,0 +1,11 @@
+# VYOMASTRA Backend — Phase 1/2 Core Dependencies
+# Keep dependencies minimal and compatible; scientific/ML packages added in later phases.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+sqlalchemy==2.0.37
+alembic==1.14.0
+python-dotenv==1.0.1
+httpx==0.28.1
+pytest==8.3.4

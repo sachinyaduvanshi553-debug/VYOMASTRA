@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: vyomastra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vyomastra
+      POSTGRES_PASSWORD: vyomastra_dev_change_me
+      POSTGRES_DB: vyomastra
+    ports:
+      - "5432:5432"
+    volumes:
+      - vyomastra_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: vyomastra-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - vyomastra_redisdata:/data
+
+volumes:
+  vyomastra_pgdata:
+  vyomastra_redisdata:
