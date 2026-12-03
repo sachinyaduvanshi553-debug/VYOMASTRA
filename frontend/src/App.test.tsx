@@ -6,10 +6,11 @@ describe("VYOMASTRA Frontend Smoke Tests", () => {
     const presets: CameraPreset[] = [
       "GLOBAL",
       "LAUNCH_SITE",
-      "ROCKET_TRACKING",
-      "FLIGHT",
+      "ROCKET_CHASE",
+      "SIDE_VIEW",
       "ORBITAL",
+      "FREE_CAMERA",
     ];
-    expect(presets).toHaveLength(5);
+    expect(presets).toHaveLength(6);
   });
 });

@@ -1,0 +1,11 @@
+{
+  "input_features": [
+    "elapsed_time_s",
+    "altitude_m",
+    "velocity_m_s"
+  ],
+  "target_features": [
+    "altitude_m",
+    "velocity_m_s"
+  ]
+}

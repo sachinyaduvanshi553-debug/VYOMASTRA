@@ -1,0 +1,16 @@
+{
+  "train": [
+    "echostar_23",
+    "eshail_2",
+    "bulgariasat-1",
+    "hispasat_30w-6",
+    "gps_iii_sv01",
+    "bangabandhu-1"
+  ],
+  "validation": [
+    "formosat-5"
+  ],
+  "test": [
+    "abs-2a"
+  ]
+}

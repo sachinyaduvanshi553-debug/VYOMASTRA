@@ -1,0 +1,13 @@
+{
+  "source_name": "SpaceX Webcast Telemetry (shahar603/Telemetry-Data)",
+  "source_url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GPS%20III%20SV01/JSON/GPS%20III%20SV01%20raw.json",
+  "license": "Unlicense",
+  "provenance_class": "VIDEO_EXTRACTED",
+  "download_timestamp_utc": "2026-12-03T15:37:10.946570+00:00",
+  "sha256_checksum": "22f18855b11bb24f3436502f08ba2446ee467d1727862eb18014b38e8dc4dd9d",
+  "file_size_bytes": 2650292,
+  "original_filename": "gps_iii_sv01__GPS_III_SV01_raw.json",
+  "processing_status": "RAW_PRESERVED",
+  "associated_flight_id": "gps_iii_sv01",
+  "extraction_quality_flag": null
+}

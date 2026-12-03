@@ -2,13 +2,38 @@ import React from "react";
 import { EarthViewport } from "../components/EarthViewport";
 import { useMissionStore } from "../stores/useMissionStore";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play, RotateCcw, Square } from "lucide-react";
+import { ArrowRight, Play, RotateCcw } from "lucide-react";
 
 export const OverviewPage: React.FC = () => {
   const missions = useMissionStore((s) => s.missions);
   const vehicles = useMissionStore((s) => s.vehicles);
   const activeMissionId = useMissionStore((s) => s.activeMissionId);
+  const selectedLaunchSite = useMissionStore((s) => s.selectedLaunchSite);
+  const simulationResult = useMissionStore((s) => s.simulationResult);
+  const simulating = useMissionStore((s) => s.simulating);
+  const runSimulation = useMissionStore((s) => s.runSimulation);
+  const clearSimulation = useMissionStore((s) => s.clearSimulation);
+
   const activeMission = missions.find((m) => m.id === activeMissionId);
+  const eduVehicle =
+    vehicles.find((v) => v.is_complete_6dof_model)?.name ??
+    "VYM-EDU-1 (Educational 6-DOF Reference)";
+
+  const handleQuickRun = () => {
+    void runSimulation({
+      vehicle_name: eduVehicle,
+      latitude_deg: selectedLaunchSite.latitude_deg,
+      longitude_deg: selectedLaunchSite.longitude_deg,
+      launch_altitude_m: selectedLaunchSite.altitude_m,
+      launch_azimuth_deg: activeMission?.launch_azimuth_deg ?? 102.0,
+      launch_elevation_deg: 86.0,
+      payload_mass_kg: activeMission?.payload_mass_kg ?? 150.0,
+      duration_s: 260.0,
+      integrator: "RK45",
+      sample_dt_s: 2.0,
+      include_j2: true,
+    });
+  };
 
   return (
     <div className="flex h-full flex-col gap-4">
@@ -22,29 +47,22 @@ export const OverviewPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Simulation Controls (disabled until Phase 3 physics engine is initialized) */}
+        {/* Live 6-DOF Simulation Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
-            disabled
-            title="6-DOF Physics Engine not yet initialised (Phase 3)"
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded border border-[#1E293B] bg-[#171F2C] px-3 py-1.5 font-mono text-xs text-[#788596] opacity-60"
+            disabled={simulating}
+            onClick={handleQuickRun}
+            className="inline-flex items-center gap-1.5 rounded border border-[#78B99A] bg-[#78B99A]/15 px-3 py-1.5 font-mono text-xs font-medium text-[#78B99A] hover:bg-[#78B99A]/25 disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
-            RUN 6-DOF
+            {simulating ? "RUNNING 6-DOF..." : "RUN 6-DOF (VYM-EDU-1)"}
           </button>
           <button
             type="button"
-            disabled
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded border border-[#1E293B] bg-[#171F2C] px-2.5 py-1.5 font-mono text-xs text-[#788596] opacity-60"
-          >
-            <Square className="h-3.5 w-3.5" />
-            STOP
-          </button>
-          <button
-            type="button"
-            disabled
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded border border-[#1E293B] bg-[#171F2C] px-2.5 py-1.5 font-mono text-xs text-[#788596] opacity-60"
+            disabled={!simulationResult}
+            onClick={clearSimulation}
+            className="inline-flex items-center gap-1.5 rounded border border-[#1E293B] bg-[#171F2C] px-2.5 py-1.5 font-mono text-xs text-[#788596] hover:text-[#C8D0DA] disabled:opacity-50"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             RESET

@@ -1,0 +1,27 @@
+{
+  "split_methodology": "SCENARIO_INDEPENDENT_DETERMINISTIC",
+  "dataset_seed": 7,
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "scenario_splits": {
+    "train": [
+      "scen-0001",
+      "scen-0003"
+    ],
+    "validation": [
+      "scen-0002"
+    ],
+    "test": [
+      "scen-0004"
+    ]
+  },
+  "sample_counts": {
+    "train": 42,
+    "validation": 21,
+    "test": 21
+  },
+  "leakage_free": true
+}

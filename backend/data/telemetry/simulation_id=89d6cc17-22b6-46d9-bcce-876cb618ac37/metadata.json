@@ -1,0 +1,62 @@
+{
+  "simulation_id": "89d6cc17-22b6-46d9-bcce-876cb618ac37",
+  "mission_id": null,
+  "vehicle_id": "ed618136-d900-490a-8e4e-60d3be3a1923",
+  "vehicle_name": "VYM-EDU-1 (Educational 6-DOF Reference)",
+  "status": "COMPLETED",
+  "start_time_utc": "2026-12-03T15:32:00.746736+00:00",
+  "end_time_utc": "2026-12-03T15:32:00.957293+00:00",
+  "data_category": "PHYSICS_SIMULATED",
+  "integrator": "DOP853",
+  "solver_info": {
+    "integrator": "DOP853",
+    "rtol": 1e-6,
+    "atol": 1e-8,
+    "max_step_s": 10.0,
+    "sample_dt_s": 2.0,
+    "nfev": 1049,
+    "terminated_by_ground_impact": false
+  },
+  "environment_model": "US_STANDARD_1976",
+  "summary": {
+    "apogee_km": 60.629,
+    "max_velocity_m_s": 2436.09,
+    "max_dynamic_pressure_kpa": 51.894,
+    "max_mach": 7.76,
+    "total_burn_duration_s": 255.0,
+    "simulated_duration_s": 120.0,
+    "sample_count": 61
+  },
+  "events": [
+    {
+      "time_s": 0.0,
+      "event_type": "LIFTOFF",
+      "description": "Simulation start at launch pad."
+    },
+    {
+      "time_s": 116.0,
+      "event_type": "PHASE_TRANSITION",
+      "description": "STAGE_1_BURN -> STAGE_2_BURN"
+    }
+  ],
+  "warnings": [
+    "Vehicle 'VYM-EDU-1 (Educational 6-DOF Reference)' uses VYOMASTRA Synthetic Educational 6-DOF Reference (Not a Real Vehicle) parameters (non-operational, not flight-certified)."
+  ],
+  "record_count": 61,
+  "parquet_path": "data\\telemetry\\simulation_id=89d6cc17-22b6-46d9-bcce-876cb618ac37\\part-000.parquet",
+  "compression": "snappy",
+  "units": {
+    "simulation_time_s": "s",
+    "position": "m (ECI)",
+    "velocity": "m/s (ECI)",
+    "acceleration": "m/s^2 (ECI)",
+    "angular_velocity": "rad/s (Body)",
+    "mass": "kg",
+    "forces": "N (ECI)",
+    "temperature_k": "K",
+    "pressure_pa": "Pa",
+    "density_kg_m3": "kg/m^3",
+    "wind": "m/s (Local ENU)",
+    "dynamic_pressure_pa": "Pa"
+  }
+}

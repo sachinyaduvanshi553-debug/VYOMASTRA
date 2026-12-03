@@ -1,0 +1,9 @@
+model_type: lstm
+input_features: [elapsed_time_s, altitude_m, velocity_m_s]
+target_features: [altitude_m, velocity_m_s]
+hidden_dim: 64
+num_layers: 2
+epochs: 50
+batch_size: 32
+learning_rate: 0.001
+seed: 42

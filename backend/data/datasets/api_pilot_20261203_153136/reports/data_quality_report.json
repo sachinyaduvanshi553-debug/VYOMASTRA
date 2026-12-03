@@ -1,0 +1,66 @@
+{
+  "schema_valid": true,
+  "leakage_free": true,
+  "representative_scenario_valid_windows": 13,
+  "numerical_quality": {
+    "valid": true,
+    "record_count": 84,
+    "missing_value_percentage": 0.0,
+    "non_finite_count": 0,
+    "invalid_mass_count": 0,
+    "invalid_propellant_count": 0,
+    "invalid_quaternion_count": 0,
+    "max_quaternion_norm_error": 6.5e-07,
+    "non_monotonic_time_scenarios": 0,
+    "duplicate_sample_count": 0,
+    "position_velocity_consistent": true,
+    "coordinate_frame_verified": true
+  },
+  "distributions": {
+    "scenario_count": 4,
+    "simulation_count": 4,
+    "sample_count": 84,
+    "duration_s": {
+      "min": 40.0,
+      "mean": 40.0,
+      "max": 40.0,
+      "std": 0.0
+    },
+    "altitude_m": {
+      "min": 3.0,
+      "mean": 1806.998,
+      "max": 5725.67,
+      "std": 1688.594
+    },
+    "air_relative_velocity_m_s": {
+      "min": 0.0,
+      "mean": 152.379,
+      "max": 369.86,
+      "std": 105.181
+    },
+    "total_mass_kg": {
+      "min": 12304.35,
+      "mean": 14252.174,
+      "max": 16200.0,
+      "std": 1179.467
+    },
+    "density_kg_m3": {
+      "min": 0.68,
+      "mean": 1.037,
+      "max": 1.225,
+      "std": 0.166
+    },
+    "temperature_k": {
+      "min": 250.97,
+      "mean": 276.411,
+      "max": 288.13,
+      "std": 10.968
+    },
+    "scenario_category_counts": {
+      "NOMINAL": 21,
+      "VARIED_ATTITUDE": 21,
+      "VARIED_ANGULAR_RATE": 21,
+      "VARIED_LAUNCH_SITE": 21
+    }
+  }
+}

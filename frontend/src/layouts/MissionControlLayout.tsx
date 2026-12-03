@@ -55,9 +55,14 @@ export const MissionControlLayout: React.FC = () => {
   const systemStatus = useMissionStore((s) => s.systemStatus);
   const missions = useMissionStore((s) => s.missions);
   const activeMissionId = useMissionStore((s) => s.activeMissionId);
+  const simulationResult = useMissionStore((s) => s.simulationResult);
   const error = useMissionStore((s) => s.error);
 
   const activeMission = missions.find((m) => m.id === activeMissionId) ?? null;
+  const lastSample =
+    simulationResult && simulationResult.samples.length > 0
+      ? simulationResult.samples[simulationResult.samples.length - 1]
+      : null;
 
   return (
     <div className="flex h-screen flex-col bg-[#080B12] text-[#C8D0DA]">
@@ -178,8 +183,8 @@ export const MissionControlLayout: React.FC = () => {
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-[#788596]">6-DOF Physics</span>
                   <StatusBadge
-                    status={systemStatus?.simulation_engine_status ?? "NOT_INITIALISED"}
-                    label="NOT INITIALISED"
+                    status={simulationResult ? "ONLINE" : systemStatus ? "ONLINE" : "NOT_INITIALISED"}
+                    label={simulationResult ? "SIMULATED" : systemStatus ? "READY" : "CHECKING"}
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs">
@@ -202,24 +207,36 @@ export const MissionControlLayout: React.FC = () => {
 
             <div className="rounded border border-[#1E293B] bg-[#171F2C] p-3">
               <div className="mb-2 font-mono text-[10px] tracking-wider text-[#788596] uppercase">
-                Flight State (Idle)
+                {simulationResult ? "Flight Summary (Simulated)" : "Flight State (Idle)"}
               </div>
               <div className="grid grid-cols-2 gap-2 font-mono text-xs">
                 <div>
-                  <div className="text-[10px] text-[#788596]">ALTITUDE</div>
-                  <div className="text-[#83C8E8]">-- km</div>
+                  <div className="text-[10px] text-[#788596]">APOGEE</div>
+                  <div className="text-[#83C8E8]">
+                    {simulationResult ? `${simulationResult.summary.apogee_km} km` : "-- km"}
+                  </div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-[#788596]">VELOCITY</div>
-                  <div className="text-[#83C8E8]">-- m/s</div>
+                  <div className="text-[10px] text-[#788596]">MAX VEL</div>
+                  <div className="text-[#83C8E8]">
+                    {simulationResult
+                      ? `${simulationResult.summary.max_velocity_m_s} m/s`
+                      : "-- m/s"}
+                  </div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-[#788596]">ACCEL</div>
-                  <div className="text-[#C8D0DA]">-- m/s²</div>
+                  <div className="text-[10px] text-[#788596]">MAX MACH</div>
+                  <div className="text-[#C8D0DA]">
+                    {simulationResult ? simulationResult.summary.max_mach : "--"}
+                  </div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-[#788596]">PROPELLANT</div>
-                  <div className="text-[#C6A66B]">-- %</div>
+                  <div className="text-[10px] text-[#788596]">MAX Q</div>
+                  <div className="text-[#C6A66B]">
+                    {simulationResult
+                      ? `${simulationResult.summary.max_dynamic_pressure_kpa} kPa`
+                      : "-- kPa"}
+                  </div>
                 </div>
               </div>
             </div>
@@ -230,11 +247,28 @@ export const MissionControlLayout: React.FC = () => {
       {/* Bottom Telemetry Strip */}
       <footer className="flex h-9 shrink-0 items-center justify-between border-t border-[#1E293B] bg-[#101827] px-4 font-mono text-[11px] text-[#788596]">
         <div className="flex items-center gap-5 overflow-x-auto">
-          <span>POS: [--, --, --]</span>
-          <span>VEL: [--, --, --]</span>
-          <span>ATT (R/P/Y): [--°, --°, --°]</span>
-          <span>THRUST: -- kN</span>
-          <span>DYN PRESS: -- kPa</span>
+          <span>
+            GEO:{" "}
+            {lastSample
+              ? `${lastSample.lat_deg.toFixed(2)}°, ${lastSample.lon_deg.toFixed(2)}°, ${(lastSample.altitude_m / 1000).toFixed(1)} km`
+              : "[--, --, --]"}
+          </span>
+          <span>VEL: {lastSample ? `${lastSample.speed_m_s.toFixed(1)} m/s` : "-- m/s"}</span>
+          <span>
+            ATT (R/P/Y):{" "}
+            {lastSample
+              ? `${lastSample.roll_deg.toFixed(1)}°, ${lastSample.pitch_deg.toFixed(1)}°, ${lastSample.yaw_deg.toFixed(1)}°`
+              : "[--°, --°, --°]"}
+          </span>
+          <span>
+            THRUST: {lastSample ? `${(lastSample.thrust_n / 1000).toFixed(1)} kN` : "-- kN"}
+          </span>
+          <span>
+            DYN PRESS:{" "}
+            {lastSample
+              ? `${(lastSample.dynamic_pressure_pa / 1000).toFixed(2)} kPa`
+              : "-- kPa"}
+          </span>
         </div>
         <div className="hidden items-center gap-2 sm:flex">
           <Database className="h-3.5 w-3.5 text-[#4FA7B5]" />

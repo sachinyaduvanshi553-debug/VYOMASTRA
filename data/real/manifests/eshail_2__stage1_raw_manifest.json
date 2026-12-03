@@ -1,0 +1,13 @@
+{
+  "source_name": "SpaceX Webcast Telemetry (shahar603/Telemetry-Data)",
+  "source_url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Eshail%202/JSON/stage1%20raw.json",
+  "license": "Unlicense",
+  "provenance_class": "VIDEO_EXTRACTED",
+  "download_timestamp_utc": "2026-12-03T15:37:07.536222+00:00",
+  "sha256_checksum": "b212571ac57e9cc34259792da15daef382f0ebf8f5fb2f67cc138f99cea47482",
+  "file_size_bytes": 11063,
+  "original_filename": "eshail_2__stage1_raw.json",
+  "processing_status": "RAW_PRESERVED",
+  "associated_flight_id": "eshail_2",
+  "extraction_quality_flag": null
+}

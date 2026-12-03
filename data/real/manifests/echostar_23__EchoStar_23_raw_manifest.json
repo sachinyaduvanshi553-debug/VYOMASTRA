@@ -1,0 +1,13 @@
+{
+  "source_name": "SpaceX Webcast Telemetry (shahar603/Telemetry-Data)",
+  "source_url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/EchoStar%2023/JSON/EchoStar%2023%20raw.json",
+  "license": "Unlicense",
+  "provenance_class": "VIDEO_EXTRACTED",
+  "download_timestamp_utc": "2026-12-03T15:37:06.431507+00:00",
+  "sha256_checksum": "c9d9df8a6c44344e7a423995a9c6d21a468dc037d3be2cfa117b174715eb01ef",
+  "file_size_bytes": 504282,
+  "original_filename": "echostar_23__EchoStar_23_raw.json",
+  "processing_status": "RAW_PRESERVED",
+  "associated_flight_id": "echostar_23",
+  "extraction_quality_flag": null
+}

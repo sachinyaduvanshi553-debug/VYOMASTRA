@@ -1,0 +1,40 @@
+{
+  "dataset_id": "api_pilot_20261203_151945",
+  "dataset_name": "api_pilot",
+  "dataset_version": "1.0.0",
+  "job_status": "COMPLETED",
+  "created_at_utc": "2026-12-03T15:19:45.490470+00:00",
+  "completed_at_utc": "2026-12-03T15:19:45.784699+00:00",
+  "physics_engine_version": "0.4.0-6dof",
+  "vehicle_name": "VYM-EDU-1 (Educational 6-DOF Reference)",
+  "environment_source": "us76",
+  "dataset_seed": 7,
+  "sample_dt_s": 2.0,
+  "input_history_s": 6.0,
+  "prediction_horizons_s": [
+    10.0
+  ],
+  "scenario_count": 4,
+  "total_samples": 84,
+  "size_bytes": 124583,
+  "coordinate_frames": {
+    "position_velocity_acceleration": "ECI (m, m/s, m/s^2)",
+    "quaternion": "Body-to-ECI scalar-first [qw, qx, qy, qz]",
+    "angular_velocity": "Body [p, q, r] (rad/s)",
+    "wind": "Local ENU (m/s)"
+  },
+  "split_methodology": "SCENARIO_INDEPENDENT_DETERMINISTIC",
+  "split_counts": {
+    "train": 42,
+    "validation": 21,
+    "test": 21
+  },
+  "git_commit": "4d274b4",
+  "validation_status": "VALIDATED",
+  "ai_model_status": "AI MODEL: NOT TRAINED",
+  "error_message": null,
+  "limitations": [
+    "Generated exclusively from synthetic VYM-EDU-1 6-DOF model; not real flight telemetry.",
+    "AI models are NOT TRAINED in Phase 7; dataset is prepared for future Phase 8+ training."
+  ]
+}

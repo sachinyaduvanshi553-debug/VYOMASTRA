@@ -7,12 +7,13 @@ VYOMASTRA is a research-grade aerospace simulation and AI intelligence platform 
 
 ---
 
-## Current Project State (Phase 1 & 2 Foundation)
+## Current Project State (Phases 0–3 Completed)
 
-- **Backend**: FastAPI REST API v1 (`backend/app/main.py`) with SQLAlchemy persistence (SQLite default for local workstation startup; PostgreSQL + PostGIS ready via `DATABASE_URL` and `docker-compose.yml`).
-- **Mission & Vehicle Services**: Full Mission CRUD (`/api/v1/missions`) and documented Educational Vehicle Preset Registry (`/api/v1/vehicles`) that explicitly marks proprietary parameters as unavailable rather than inventing data.
-- **Frontend**: React + TypeScript + Vite + Tailwind CSS + CesiumJS Mission Control interface with 12 workspace screens and honest uninitialized/idle indicators.
-- **Physics, AI, Orbital, Weather & Vision Engines**: Scheduled for Phases 3–11 (currently reported as `NOT INITIALISED` / `NOT TRAINED` / `NOT CONNECTED`).
+- **Backend**: FastAPI REST API v1 (`backend/app/main.py`) with SQLAlchemy persistence (SQLite default; PostgreSQL + PostGIS ready via `DATABASE_URL` and `docker-compose.yml`).
+- **6-DOF Physics Engine**: Rigid-body quaternion solver (`backend/services/physics_engine/`) with ECI/ECEF/ENU/Body frames, US Standard Atmosphere 1976, J2 gravity, stage propulsion, and `RK45`/`DOP853` integration (`POST /api/v1/simulations/run`).
+- **Mission & Vehicle Services**: Mission CRUD (`/api/v1/missions`) and Vehicle Registry (`/api/v1/vehicles`) with 4 partial real-world presets + `VYM-EDU-1 (Educational 6-DOF Reference)`.
+- **Frontend**: React + TypeScript + Vite + Tailwind CSS + CesiumJS Mission Control interface with live 6-DOF simulation execution and 3D trajectory polyline rendering.
+- **AI, Orbital, Weather & Vision Engines**: Scheduled for Phases 4–11 (reported honestly as `NOT TRAINED` / `NOT CONNECTED` / `NOT INITIALISED`).
 
 ---
 

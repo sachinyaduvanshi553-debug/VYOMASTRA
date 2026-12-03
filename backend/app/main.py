@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.database import init_db, SessionLocal
 from app.api.v1 import api_v1_router
+from app.api.ws_telemetry import router as ws_telemetry_router
 from services.vehicle_service.service import seed_documented_presets
 
 settings = get_settings()
@@ -42,6 +43,7 @@ app.add_middleware(
 )
 
 app.include_router(api_v1_router, prefix=settings.api_v1_prefix)
+app.include_router(ws_telemetry_router)
 
 
 @app.get("/", tags=["Root"])

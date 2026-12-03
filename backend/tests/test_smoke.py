@@ -28,7 +28,7 @@ def test_system_status_honest_defaults():
         resp = client.get("/api/v1/system/status")
         assert resp.status_code == 200
         data = resp.json()
-        assert data["simulation_engine_status"] == "SIMULATION ENGINE: NOT INITIALISED"
+        assert data["simulation_engine_status"] == "SIMULATION ENGINE: READY (6-DOF RK45/DOP853)"
         assert data["ai_model_status"] == "AI MODEL: NOT TRAINED"
 
 
@@ -37,11 +37,13 @@ def test_vehicle_presets_seeded():
         resp = client.get("/api/v1/vehicles")
         assert resp.status_code == 200
         vehicles = resp.json()
-        assert len(vehicles) >= 4
+        assert len(vehicles) >= 5
         for v in vehicles:
-            if v["is_preset"]:
+            if v["category"] == "EDUCATIONAL_PRESET":
                 assert v["is_complete_6dof_model"] is False
                 assert len(v["unavailable_parameters"]) > 0
+            elif v["category"] == "EDUCATIONAL_SYNTHETIC":
+                assert v["is_complete_6dof_model"] is True
 
 
 def test_mission_crud_lifecycle():

@@ -1,0 +1,13 @@
+{
+  "source_name": "SpaceX Webcast Telemetry (shahar603/Telemetry-Data)",
+  "source_url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/FormoSat-5/JSON/FormoSat-5%20raw.json",
+  "license": "Unlicense",
+  "provenance_class": "VIDEO_EXTRACTED",
+  "download_timestamp_utc": "2026-12-03T15:37:08.846479+00:00",
+  "sha256_checksum": "60ed3c8425efdbe85d8e398f17fe3714094d9d6e9dbf4ab12d383ba7786c166c",
+  "file_size_bytes": 457145,
+  "original_filename": "formosat-5__FormoSat-5_raw.json",
+  "processing_status": "RAW_PRESERVED",
+  "associated_flight_id": "formosat-5",
+  "extraction_quality_flag": null
+}

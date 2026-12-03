@@ -1,0 +1,17 @@
+{
+  "sample_count": 244247,
+  "flight_count": 8,
+  "provenance_distribution": {
+    "VIDEO_EXTRACTED": 244247
+  },
+  "vehicle_distribution": {
+    "Falcon 9": 244247
+  },
+  "source_distribution": {
+    "SpaceX Webcast Telemetry (shahar603/Telemetry-Data)": 244247
+  },
+  "missing_altitude_count": 0,
+  "missing_velocity_count": 0,
+  "flight_duration_max_s": 7122.73,
+  "eligible_for_training": true
+}

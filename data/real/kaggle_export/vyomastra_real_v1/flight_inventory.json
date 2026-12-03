@@ -1,0 +1,106 @@
+[
+  {
+    "flight_id": "abs-2a",
+    "launch_name": "ABS-2A",
+    "filename": "ABS-2A raw.json",
+    "sample_count": 26445,
+    "duration_s": 1946.28,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 26445
+    }
+  },
+  {
+    "flight_id": "bangabandhu-1",
+    "launch_name": "Bangabandhu-1",
+    "filename": "Bangabandhu-1 raw.json",
+    "sample_count": 26112,
+    "duration_s": 2023.5,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 26112
+    }
+  },
+  {
+    "flight_id": "bulgariasat-1",
+    "launch_name": "BulgariaSat-1",
+    "filename": "BulgariaSat-1 raw.json",
+    "sample_count": 29880,
+    "duration_s": 2113.51,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 29880
+    }
+  },
+  {
+    "flight_id": "echostar_23",
+    "launch_name": "EchoStar 23",
+    "filename": "EchoStar 23 raw.json",
+    "sample_count": 20161,
+    "duration_s": 682.98,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 20161
+    }
+  },
+  {
+    "flight_id": "eshail_2",
+    "launch_name": "Eshail 2",
+    "filename": "stage1 raw.json",
+    "sample_count": 451,
+    "duration_s": 1064.93,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 451
+    }
+  },
+  {
+    "flight_id": "formosat-5",
+    "launch_name": "FormoSat-5",
+    "filename": "FormoSat-5 raw.json",
+    "sample_count": 18563,
+    "duration_s": 697.16,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 18563
+    }
+  },
+  {
+    "flight_id": "gps_iii_sv01",
+    "launch_name": "GPS III SV01",
+    "filename": "GPS III SV01 raw.json",
+    "sample_count": 105818,
+    "duration_s": 7122.73,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 105818
+    }
+  },
+  {
+    "flight_id": "hispasat_30w-6",
+    "launch_name": "Hispasat 30W-6",
+    "filename": "Hispasat 30W-6 raw.json",
+    "sample_count": 16817,
+    "duration_s": 562.47,
+    "median_dt_s": 0.033,
+    "flags": {
+      "duplicate_timestamps": 0,
+      "negative_altitude": 0,
+      "valid": 16817
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "asset_name": "VYM-EDU-1 Educational Launch Vehicle",
+  "file": "rocket.glb",
+  "format": "glTF 2.0 Binary (.glb)",
+  "length_m": 16.5,
+  "diameter_m": 1.2,
+  "origin": "Geometric center (0, 0, 0); nose tip at +8.25 m, nozzle exit at -8.25 m",
+  "model_forward_axis": "+X",
+  "model_up_axis_gltf": "+Y",
+  "cesium_entity_forward_axis": "+X (preserved after Cesium Y_UP_TO_Z_UP)",
+  "license": "Original VYOMASTRA Educational Asset (MIT / Project License)"
+}
