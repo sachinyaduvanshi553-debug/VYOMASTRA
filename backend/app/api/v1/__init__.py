@@ -1,4 +1,4 @@
-"""API v1 router aggregation."""
+﻿"""API v1 router aggregation."""
 from fastapi import APIRouter
 from .health import router as health_router
 from .missions import router as missions_router
@@ -22,3 +22,7 @@ api_v1_router.include_router(telemetry_router)
 api_v1_router.include_router(datasets_router)
 api_v1_router.include_router(ai_router)
 api_v1_router.include_router(real_data_router)
+
+from .forecast import router as forecast_router
+api_v1_router.include_router(forecast_router)
+

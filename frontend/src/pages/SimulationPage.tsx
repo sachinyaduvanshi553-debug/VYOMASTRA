@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import { StatusBadge } from "../components/StatusBadge";
 import { useMissionStore } from "../stores/useMissionStore";
@@ -25,6 +25,10 @@ export const SimulationPage: React.FC = () => {
   const [elevationDeg, setElevationDeg] = useState(86.0);
   const [azimuthDeg, setAzimuthDeg] = useState(102.0);
   const [payloadMassKg, setPayloadMassKg] = useState(150);
+  const [sampleIntervalS, setSampleIntervalS] = useState<0.1 | 2>(2);
+
+  const denseSampleCount = Math.floor(durationS / 0.1) + 1;
+  const denseLimitExceeded = sampleIntervalS === 0.1 && denseSampleCount > 10000;
 
   const handleRun = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +43,7 @@ export const SimulationPage: React.FC = () => {
         payload_mass_kg: payloadMassKg,
         duration_s: durationS,
         integrator,
-        sample_dt_s: 2.0,
+        sample_dt_s: sampleIntervalS,
         include_j2: true,
         environment_profile_id: activeAtmosphericProfile?.profile_id ?? null,
       });
@@ -97,7 +101,7 @@ export const SimulationPage: React.FC = () => {
         </label>
 
         <label className="block text-xs">
-          <span className="font-mono text-[#788596]">ELEVATION (°)</span>
+          <span className="font-mono text-[#788596]">ELEVATION (Â°)</span>
           <input
             type="number"
             min={10}
@@ -110,7 +114,7 @@ export const SimulationPage: React.FC = () => {
         </label>
 
         <label className="block text-xs">
-          <span className="font-mono text-[#788596]">AZIMUTH (°)</span>
+          <span className="font-mono text-[#788596]">AZIMUTH (Â°)</span>
           <input
             type="number"
             min={0}
@@ -135,6 +139,18 @@ export const SimulationPage: React.FC = () => {
         </label>
 
         <div className="flex items-end gap-2 sm:col-span-3 lg:col-span-6">
+          <label className="block w-40 text-xs">
+            <span className="font-mono text-[#788596]">TELEMETRY SAMPLING</span>
+            <select
+              value={sampleIntervalS}
+              onChange={(e) => setSampleIntervalS(Number(e.target.value) as 0.1 | 2)}
+              className="mt-1 w-full rounded border border-[#1E293B] bg-[#080B12] px-2.5 py-1.5 font-mono text-xs text-[#C8D0DA]"
+            >
+              <option value={2}>STANDARD · 2.0 s</option>
+              <option value={0.1}>DENSE · 0.1 s</option>
+            </select>
+          </label>
+
           <label className="block w-36 text-xs">
             <span className="font-mono text-[#788596]">PAYLOAD (kg)</span>
             <input
@@ -145,9 +161,13 @@ export const SimulationPage: React.FC = () => {
               className="mt-1 w-full rounded border border-[#1E293B] bg-[#080B12] px-2.5 py-1.5 font-mono text-xs text-[#C8D0DA]"
             />
           </label>
-          <button
+          {denseLimitExceeded && (
+            <span className="text-[11px] text-[#D76C70]">
+              Dense mode supports a maximum of 10,000 samples. Reduce duration below 999.9 seconds.
+            </span>
+          )}          <button
             type="submit"
-            disabled={simulating}
+            disabled={simulating || denseLimitExceeded}
             className="inline-flex items-center gap-1.5 rounded border border-[#78B99A] bg-[#78B99A]/15 px-4 py-1.5 font-mono text-xs font-medium text-[#78B99A] hover:bg-[#78B99A]/25 disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
@@ -227,7 +247,7 @@ export const SimulationPage: React.FC = () => {
                   <div className="mt-1 space-y-1 font-mono text-[11px] text-[#C8D0DA]">
                     {simulationDetails.events.map((ev, i) => (
                       <div key={i}>
-                        T+{ev.time_s}s · {ev.event_type}: {ev.description}
+                        T+{ev.time_s}s Â· {ev.event_type}: {ev.description}
                       </div>
                     ))}
                   </div>
@@ -297,3 +317,5 @@ export const SimulationPage: React.FC = () => {
     </div>
   );
 };
+
+

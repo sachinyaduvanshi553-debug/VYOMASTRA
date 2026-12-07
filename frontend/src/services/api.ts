@@ -1,3 +1,4 @@
+﻿import type { ForecastRequest, ForecastResponse } from "../types/forecast";
 import type {
   AtmosphericLevel,
   AtmosphericProfile,
@@ -72,7 +73,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
-  getEnvironmentProviders: () =>
+  forecastTrajectory: (payload: ForecastRequest) =>
+    request<ForecastResponse>("/api/v1/forecast", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),  getEnvironmentProviders: () =>
     request<AtmosphericProviderInfo[]>("/api/v1/environment/providers"),
   buildEnvironmentProfile: (payload: {
     provider_id: string;
@@ -138,3 +143,4 @@ export const api = {
   getDatasetDownloadUrl: (datasetId: string, split: "train" | "validation" | "test" = "train") =>
     `${API_BASE}/api/v1/datasets/${datasetId}/download?split=${split}`,
 };
+
